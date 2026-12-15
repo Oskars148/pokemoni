@@ -11,6 +11,10 @@ public class Pokemons {
 		this.dziviba = 100;
 	}
 	
+	public void trenet() {
+        limenis++;
+    }
+	
 	public String getVards() {
         return vards;
     }

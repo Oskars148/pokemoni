@@ -30,7 +30,7 @@ public class Pokedatnis {
 				
 				break;	
 			case "Trenēt pokemonus":
-//				trenetPokemonu();
+				trenetPokemonu();
 				
 				break;
 			case "Atjaunot dzīvību":
@@ -78,7 +78,7 @@ public class Pokedatnis {
 			
 		}
 		
-		public static void apskatitPokemonus() {
+		public static void apskatitPokemonus() {			
 			if(pokemoni.isEmpty()) {
 				JOptionPane.showMessageDialog(null, "Vispirms izveido pokemonu!");
 				return;
@@ -86,7 +86,7 @@ public class Pokedatnis {
 			
 			String informacija = "";
 			
-			for (int i = 0; i < pokemoni.size(); i++) {		//mākslīgais
+			for (int i = 0; i < pokemoni.size(); i++) {		
 
 			    Pokemons p = pokemoni.get(i);
 
@@ -110,4 +110,33 @@ public class Pokedatnis {
 			JOptionPane.showMessageDialog(null, informacija);
 			
 		}
+		
+		public static Pokemons izveletiesPokemonu() {
+			if(pokemoni.isEmpty()) {
+				JOptionPane.showMessageDialog(null, "Vispirms izveido pokemonu!");
+				return null;
+			}
+			Object[] saraksts = pokemoni.toArray();
+			
+			Object izvele = JOptionPane.showInputDialog(null, "Izvēlies pokemonu:",
+					"Pokemonu izvēle", JOptionPane.QUESTION_MESSAGE, null, saraksts, saraksts[0]);
+			if(izvele == null) {
+				return null;
+			}
+			
+			return (Pokemons) izvele;
+		}
+		
+		public static void trenetPokemonu() {
+			Pokemons p = izveletiesPokemonu();
+			
+		if(p == null) {
+			return;
+		}
+		
+		p.trenet();
+		
+		JOptionPane.showMessageDialog(null, p.getVards() + " tagad ir "
+		+ p.getLimenis()+ ". līmeņa pokemons!");
 	}
+}
