@@ -17,6 +17,27 @@ public class Pokedatnis {
 					+ "Izvēlies darbību:", "Pkemonu programma",
 					JOptionPane.QUESTION_MESSAGE, null, izvele, izvele[0]);
 			
+			switch(atbilde) {
+			case "Izveidot pokemonu":
+				
+				break;
+			case "Apskatīt pokemonus":
+				
+				break;	
+			case "Trenēt pokemonus":
+				
+				break;
+			case "Atjaunot dzīvību":
+				
+				break;
+			case "Pokemonu cīņas":
+				
+				break;
+			case "Iziet":
+				JOptionPane.showMessageDialog(null, "Paldies par sistēmas apmeklējumu!");
+				break;
+			}
+			
 		}while(!atbilde.equals("Iziet"));
 		}
 	}
