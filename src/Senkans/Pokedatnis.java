@@ -1,17 +1,19 @@
 package Senkans;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
+	static Random random = new Random();
 	static ArrayList<Pokemons> pokemoni = new ArrayList<>();
 
 	public static void main(String[] args) {
 		
 		String atbilde = "";
 		String[] izvele = {"Izveidot pokemonu", "Apskatīt pokemonus",
-				"Trenēt pokemonus", "Atjaunot dzīvību", "Pokemonu cīņas", "Iziet"};
+				"Trenēt pokemonus",  "Pokemonu cīņas", "Iziet"};
 		
 		
 		do {
@@ -33,20 +35,16 @@ public class Pokedatnis {
 				trenetPokemonu();
 				
 				break;
-			case "Atjaunot dzīvību":
-//				atjaunotPokemonu();
-				
-				break;
 			case "Pokemonu cīņas":
 				
-//				cinas();
+				cinas();
 				break;
 			case "Iziet":
 				JOptionPane.showMessageDialog(null, "Paldies par sistēmas apmeklējumu!");
 				break;
 			}
 			
-		}while(!atbilde.equals("Iziet"));	
+		}while(atbilde != null && !atbilde.equals("Iziet"));	
 	}
 		
 		public static void izveidotPokemonu() {
@@ -78,7 +76,7 @@ public class Pokedatnis {
 			
 		}
 		
-		public static void apskatitPokemonus() {			
+		public static void apskatitPokemonus() {			//mākslīgais
 			if(pokemoni.isEmpty()) {
 				JOptionPane.showMessageDialog(null, "Vispirms izveido pokemonu!");
 				return;
@@ -177,6 +175,57 @@ public class Pokedatnis {
 	            return;
 	        }
 			
+			if (p1.getDziviba() == 0 || p2.getDziviba() == 0) {
+				JOptionPane.showMessageDialog(null, "Abiem Pokemoniem jabut ar dzivibu!");
+	            return;
+	        }
+			
+			String rezultats = "";
+			
+			while (p1.getDziviba() > 0 && p2.getDziviba() > 0) {
+
+	            int bojajums1 = iegutUzbrukumu(p1)
+	                    + random.nextInt(6);
+
+	            p2.sanemtBojajumu(bojajums1);
+
+	            rezultats += p1.getVards()
+	                    + " uzbruka! Bojajums: " + bojajums1
+	                    + "\n" + p2.getVards()
+	                    + " dziviba: " + p2.getDziviba()
+	                    + "\n\n";
+
+	            if (p2.getDziviba() <= 0) {
+	                break;
+	            }
+
+	            int bojajums2 = iegutUzbrukumu(p2)
+	                    + random.nextInt(6);
+
+	            p1.sanemtBojajumu(bojajums2);
+
+	            rezultats += p2.getVards()
+	                    + " uzbruka! Bojajums: " + bojajums2
+	                    + "\n" + p1.getVards()
+	                    + " dziviba: " + p1.getDziviba()
+	                    + "\n\n";
+	        }
+
+	        Pokemons uzvaretajs;
+
+	        if (p1.getDziviba() > 0) {
+	            uzvaretajs = p1;
+	        } else {
+	            uzvaretajs = p2;
+	        }
+
+	        JOptionPane.showMessageDialog(
+	                null,
+	                rezultats + "\nUZVARETAJS: "
+	                        + uzvaretajs.getVards(),
+	                "Cinas rezultats",
+	                JOptionPane.INFORMATION_MESSAGE
+	        );
 
 		}
 }

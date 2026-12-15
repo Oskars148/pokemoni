@@ -5,11 +5,4 @@ public class ElektriskaisP extends Pokemons{
 		super(vards);
 	}
 	
-	public void zibens() {
-        dziviba += 10;
-
-        if (dziviba > 100) {
-            dziviba = 100;
-        }
-    }
 }
