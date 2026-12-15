@@ -1,7 +1,7 @@
 # Java projekts Pokemoni
 Pokemonu programma izstrādāta java valodā.
 
-![Pokemona attēls](https://imgs.search.brave.com/Vaes9foxd0gtpmoGx5A7ZiVDCkEetKFTn2Zx_hK2oHo/rs:fit:300:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cG5nbWFydC5jb20v/ZmlsZXMvMjIvUG9r/ZW1vbi1QTkctSXNv/bGF0ZWQtRmlsZS5w/bmc)
+![Pokemona attēls](https://imgs.search.brave.com/86XrJWVmGX_tBiMZjYE18S_W8S-uEX_h0oEFACiukY4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wNTIv/OTIxLzUzOS9zbWFs/bC9jdXRlLWhhbG8t/cGlrYWNodS1mcm9t/LXBva2Vtb24tZnJl/ZS12ZWN0b3IuanBn)
 ### **Darāmo darbu saraksts**
 - [x] Lokala projekta versionesana
 - [X] Papildinatas GitHub kratuves saturs iegust (pull) lokalai lietosanai
