@@ -26,7 +26,7 @@ public class Pokedatnis {
 				
 				break;
 			case "Apskatīt pokemonus":
-//				apskatitPokemonus();
+				apskatitPokemonus();
 				
 				break;	
 			case "Trenēt pokemonus":
@@ -75,6 +75,39 @@ public class Pokedatnis {
 	            pokemoni.add(jaunais);
 			}
 			JOptionPane.showMessageDialog(null, "Pokemons izveidots!");
+			
+		}
+		
+		public static void apskatitPokemonus() {
+			if(pokemoni.isEmpty()) {
+				JOptionPane.showMessageDialog(null, "Vispirms izveido pokemonu!");
+				return;
+			}
+			
+			String informacija = "";
+			
+			for (int i = 0; i < pokemoni.size(); i++) {		//mākslīgais
+
+			    Pokemons p = pokemoni.get(i);
+
+			    informacija += p.iegutInformaciju();
+
+			    if (p instanceof ElektriskaisP) {
+			        informacija += "\nTips: Elektriskais";
+			        informacija += "\nUzbrukums: "
+			                + (18 + p.getLimenis() * 3);
+			    }
+
+			    else if (p instanceof UdensP) {
+			        informacija += "\nTips: Udens";
+			        informacija += "\nUzbrukums: "
+			                + (15 + p.getLimenis() * 2);
+			    }
+
+			    informacija += "\n-------------------\n";
+			}
+
+			JOptionPane.showMessageDialog(null, informacija);
 			
 		}
 	}
