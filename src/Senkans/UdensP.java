@@ -1,5 +1,7 @@
 package Senkans;
 
-public class UdensP {
-
+public class UdensP extends Pokemons{
+	public UdensP(String vards) {
+		super(vards);
+	}
 }

@@ -1,8 +1,11 @@
 package Senkans;
 
+import java.util.ArrayList;
+
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
+	static ArrayList<Pokemons> pokemoni = new ArrayList<>();
 
 	public static void main(String[] args) {
 		
@@ -19,25 +22,59 @@ public class Pokedatnis {
 			
 			switch(atbilde) {
 			case "Izveidot pokemonu":
+				izveidotPokemonu();
 				
 				break;
 			case "Apskatīt pokemonus":
+//				apskatitPokemonus();
 				
 				break;	
 			case "Trenēt pokemonus":
+//				trenetPokemonu();
 				
 				break;
 			case "Atjaunot dzīvību":
+//				atjaunotPokemonu();
 				
 				break;
 			case "Pokemonu cīņas":
 				
+//				cinas();
 				break;
 			case "Iziet":
 				JOptionPane.showMessageDialog(null, "Paldies par sistēmas apmeklējumu!");
 				break;
 			}
 			
-		}while(!atbilde.equals("Iziet"));
+		}while(!atbilde.equals("Iziet"));	
+	}
+		
+		public static void izveidotPokemonu() {
+			String vards = (String) JOptionPane.showInputDialog(null, "Ievadi pokemona vārdu:");
+			if(vards==null)
+				return;
+			
+			if (vards.isEmpty() || !vards.matches("[\\p{L} ]+")) {
+	            JOptionPane.showMessageDialog(null, "Vards drikst saturēt tikai burtus!",
+	            		null, JOptionPane.ERROR_MESSAGE, null);
+	            return;
+			}
+			
+			String[] PokTipi = {"Elektriskais pokemons", "Ūdens pokemons"};
+			String PokTips = (String) JOptionPane.showInputDialog(null, "Izvelies Pokemona tipu:",
+					"Pokemonu tips", JOptionPane.QUESTION_MESSAGE, null, PokTipi, PokTipi[0]);
+			if (PokTips == null) {
+	            return;
+	        }
+			
+			if (PokTips.equals("Elektriskais pokemons")) {
+				ElektriskaisP jaunais = new ElektriskaisP(vards);
+	            pokemoni.add(jaunais);
+			}else {
+				UdensP jaunais = new UdensP(vards);
+	            pokemoni.add(jaunais);
+			}
+			JOptionPane.showMessageDialog(null, "Pokemons izveidots!");
+			
 		}
 	}
