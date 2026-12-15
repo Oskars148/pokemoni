@@ -139,4 +139,44 @@ public class Pokedatnis {
 		JOptionPane.showMessageDialog(null, p.getVards() + " tagad ir "
 		+ p.getLimenis()+ ". līmeņa pokemons!");
 	}
+		public static int iegutUzbrukumu(Pokemons p) {
+
+	        int bojajums = 0;
+
+	        if (p instanceof ElektriskaisP) {
+	            bojajums = 18 + p.getLimenis() * 3;
+	        }
+
+	        else if (p instanceof UdensP) {
+	            bojajums = 15 + p.getLimenis() * 2;
+	        }
+
+	        return bojajums;
+	    }
+		
+		public static void cinas() {
+			if (pokemoni.size() < 2) {
+	            JOptionPane.showMessageDialog(null, "Cinam nepieciesami vismaz 2 Pokemoni!");
+	            return;
+	        }
+			
+			Pokemons p1 = izveletiesPokemonu();
+			
+			if (p1 == null) {
+	            return;
+	        }
+			
+			Pokemons p2 = izveletiesPokemonu();
+			
+			if (p2 == null) {
+	            return;
+	        }
+			
+			if (p1 == p2) {
+	            JOptionPane.showMessageDialog(null, "Izvelies divus dazadus Pokemonus!");
+	            return;
+	        }
+			
+
+		}
 }
