@@ -12,6 +12,6 @@ Pokemonu programma izstrādāta java valodā.
 - [X] Pokemonu cīņas
 - [X] .jar faila izveide
 - [X] Mantošana
-- [ ] Iekapsulēšana
+- [X] Iekapsulēšana
 - [ ] Polimorfisms
 - [ ] Abstrakcija
